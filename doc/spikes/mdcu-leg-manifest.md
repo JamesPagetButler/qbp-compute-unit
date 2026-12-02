@@ -33,9 +33,9 @@ Existing qbp-cu research-tier ties that the MDCU could reuse: `qbp-cu:rom-checks
 | 6 | `qbp-cu:mdcu-model-a-dynamics` | Model-A lattice dynamics, ramp protocol, Stage 0, saturation check, correlation length | `kzlattice.go`, `kzprotocol.go`, `kzcorr.go`, `kzsaturation.go` | napkin | none to a formal anchor (statistical-physics code). | absent | consumed by leg 9 | spike branch |
 | 7 | `qbp-cu:mdcu-s3-tilt` | S³ null at read time only (option B tilt) | `kztilt.go` | napkin | none. `kztilt_test.go`. | absent | n/a | spike branch |
 | 8 | `qbp-cu:mdcu-seed-guards` | seed classes; guard that keeps smoke runs and unit tests off every pre-registered seed | `kzseeds.go` | napkin | none. No dedicated test file by name; exercised through the kz run/driver tests (**to verify in AC2**). | absent | n/a | spike branch |
-| 9 | `qbp-cu:mdcu-kz-analysis` | pre-registered Q5a/b/c rules, ΔF barrier analysis, decision, report, orchestration | `kzanalyze.go`, `kzrun.go`, `kzdriver.go`, `kzreport.go` | napkin | none | absent | **kz-g2 r1 and r3 results**, as recorded in qbp-compute-unit#92/#96 and QBP#801. The r3 analysis reproduced bit-for-bit in an independent rebuild, and notary's E-verify was VERIFIED at QBP#801 `d81927e`. That verifies the **data chain and the analyzer's rule clauses**, not the code's engineering grade. | spike branch |
-| 10 | `qbp-cu:mdcu-round2-4-harness` | round 2–4 grids, 3-form layer, measurement, rules, samplers, levels, ring runner | `q1grid.go`, `q2.go`, `pillar2.go`, `r3forms.go`, `r3measure.go`, `r3ring.go`, `r3rules.go`, `r3run.go`, `r4levels.go`, `r4rules.go`, `r4run.go`, `r4spont.go` | napkin | none to a formal anchor. `pillar2.go` has no test file by name and was "built from the web-Gemini prose spec" per its own header. | absent | r2–r4 results, **as recorded in `doc/spikes/` (all napkin-grade records; r3/r4 negative or inconclusive under pre-registered rules)** | spike branch |
-| 11 | `qbp-cu:mdcu-r3q2-efficiency` | multiply-count and host-ns efficiency of CD-MAC vs non-CD paths | `r3q2.go`, `r3q2stats.go` (6 `r3q2*_test.go` files by prefix, incl. bench) | napkin | counts are tape-derived; non-CD counts independently cross-derived per the r3 record. No formal anchor. | absent | **recorded negative**: closure NO (no workload gives CD ≥ 2×). Same finding as `qbp-cu:cd-speed-negative` (#238 leg 11). | spike branch |
+| 9 | `qbp-cu:mdcu-kz-analysis` | pre-registered Q5a/b/c rules, ΔF barrier analysis, decision, report, orchestration | `kzanalyze.go`, `kzrun.go`, `kzdriver.go`, `kzreport.go` | napkin | none | absent | n/a (code leg). Its results' E lives in qbp-compute-unit#92/#96 and QBP#801 (kz-g2 r1, r3). Note for AC4: notary's E-verify at QBP#801 `d81927e` verified the **data chain and the analyzer's rule clauses**, not this leg's engineering grade. | spike branch |
+| 10 | `qbp-cu:mdcu-round2-4-harness` | round 2–4 grids, 3-form layer, measurement, rules, samplers, levels, ring runner | `q1grid.go`, `q2.go`, `pillar2.go`, `r3forms.go`, `r3measure.go`, `r3ring.go`, `r3rules.go`, `r3run.go`, `r4levels.go`, `r4rules.go`, `r4run.go`, `r4spont.go` | napkin | none to a formal anchor. `pillar2.go` has no test file by name and was "built from the web-Gemini prose spec" per its own header. | absent | n/a (code leg). Its results' E lives in the `doc/spikes/` r2–r4 records (#91), all napkin-scoped by AC3/#95. | spike branch |
+| 11 | `qbp-cu:mdcu-r3q2-efficiency` | multiply-count and host-ns efficiency of CD-MAC vs non-CD paths | `r3q2.go`, `r3q2stats.go` (6 `r3q2*_test.go` files by prefix, incl. bench) | napkin | counts are tape-derived; non-CD counts independently cross-derived per the r3 record. No formal anchor. | absent | n/a (code leg). Its result is the recorded negative (closure NO, no workload gives CD ≥ 2×), the same finding as `qbp-cu:cd-speed-negative` (#238 leg 11), carried by the r3 record. | spike branch |
 
 ### Excluded: probe-only, never legs (stay off `main` in AC2)
 
@@ -53,7 +53,20 @@ Listed so every file at the sha has a row, per the AC1 boundary ("a probe-only m
 
 - **f_effective = napkin.** 0 of 11 MDCU legs are research or formal. The formal content is upstream only (A1, A2, A3).
 - **pa_effective (notary): `absent` on all 11 legs** (best read). Nothing in this manifest is notarised. The one notary record near it, QBP#801's E-verify, covers the analysis data chain and is cited in leg 9 as E-evidence, not as a PA.
-- **e_effective:** E is claimed only by legs 9, 10 and 11. Those are records of pre-registered runs, graded napkin by #94. Legs 1–8 make no empirical claim, so by the inter#238 Q4 recommendation they carry `e: n/a` and should not drag the E-fold.
+- **E:** `n/a` for all 11 legs. They are instruments and machinery, not empirical claims, so by the inter#238 Q4 recommendation they stay out of the E-fold. The empirical E-moves live in the result records (#91 r3/r4, #92 and #96 kz-g2, QBP#801), each already scoped "napkin, as implemented in the spike harness" by AC3/#95.
+
+## Relation to the 2026-10-29 manifest (#94 issuecomment-6509662536)
+
+AC1 was first answered on 2026-10-29 with a 4-leg manifest in an issue comment (same F = napkin, notary `absent`, E `n/a`, same exclusions). This document **refines and replaces it as the durable record on `main`**; it does not change any grade. The differences are granularity and two added readings.
+
+| 2026-10-29 leg | this manifest |
+|---|---|
+| 1 `mdcu-cd-kernel` (cdmac, isa, zd, albert, pillar2, state, sched) | 1 (cdmac, albert), 3 (zd), 4 (isa, sched, state), 10 (pillar2) |
+| 2 `mdcu-r3r4-ring` (r3\*, r4\*, q1grid, q2, ladder, ruleflow, r3q2\*) | 2 (ladder), 4 (ruleflow), 10 (q1grid, q2, r3\*, r4\*), 11 (r3q2\*) |
+| 3 `mdcu-kz-detector` (kzdetect, kzlattice, kzprotocol, kztilt) | 5 (kzdetect), 6 (kzlattice, kzprotocol), 7 (kztilt) |
+| 4 `mdcu-kz-orchestration` (kzdriver, kzrun, kzseeds, kzanalyze, kzsaturation, kzcorr, kzreport) | 9 (kzdriver, kzrun, kzanalyze, kzreport), 8 (kzseeds), 6 (kzsaturation, kzcorr) |
+
+**Added here:** (1) the tie readings: the one test-level tie to the ROMs (`TestC2_ROMAuthority`), and the finding that `mdcu` imports nothing from `emulator/`; (2) per-file test presence and the AC2 slice order. The 2026-10-29 comment said "no drift-gate from the MDCU kernels to those anchors", which still holds; this adds that a spike-branch test checks the sign table against the ROMs.
 
 ## Findings for AC2 (what the manifest shows)
 
