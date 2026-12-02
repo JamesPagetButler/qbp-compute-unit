@@ -15,9 +15,9 @@ tested on the spike branch, not engineered, not on `main`, not notarised). See #
 
 | anchor | where | state |
 |---|---|---|
-| A1 `PROOF-cd-structure-constant-tables` | QBP Foundations ledger | formal (kernel), PA-2 |
-| A2 `PROOF-fano-table-equals-cd-products` | QBP Foundations ledger | formal (kernel), PA-2 |
-| A3 `qbp-cu:T10-cd-lane` | `lean/T10_CDLane.lean` + `lean/T10Ties.lean` on `main` (PR #98, `dcf5a1f`) | formal (kernel), notary status per inter#238 manifest |
+| A1 `PROOF-cd-structure-constant-tables` | QBP Foundations ledger | formal (kernel), PA-2 (record at v4.30.0) |
+| A2 `PROOF-fano-table-equals-cd-products` | QBP Foundations ledger | formal (kernel), PA-2 (record at v4.30.0) |
+| A3 `qbp-cu:T10-cd-lane` | `lean/T10_CDLane.lean` + `lean/T10Ties.lean` on `main` (PR #98, `dcf5a1f`) | formal (kernel) per its own `decide` proofs. **A qbp-cu leg id, not a ledger anchor**: no CTH record and no PA grade (cth-implementor, #105 issuecomment-7352786358). Unlike A1/A2 it is not a PA-2 claim. |
 
 Existing qbp-cu research-tier ties that the MDCU could reuse: `qbp-cu:rom-checksum-tie` (ROMs ≡ `lean/QBP/Sedenion.lean` data) and `qbp-cu:fano-proof-tie-gate` (octonion ROMs + `fanoLUT` ≡ A2 snapshot, drift-gate live on `main`).
 
